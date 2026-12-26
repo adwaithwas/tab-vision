@@ -1,0 +1,22 @@
+{
+  "benchmarks": [
+    {
+      "id": "sample-video",
+      "video_path": "sample-video.mp4",
+      "ground_truth_path": "tabvision-server/tests/fixtures/benchmarks/sample-video-tabs.txt",
+      "description": "Simple fingerpicking passage, open chords and barre shapes",
+      "baselines": {
+        "f1_min": 0.7,
+        "precision_min": 0.65,
+        "recall_min": 0.7,
+        "pitch_f1_min": 0.9,
+        "max_detected_notes": 55,
+        "min_detected_notes": 30
+      }
+    }
+  ],
+  "defaults": {
+    "time_tolerance": 1.5,
+    "audio_only": true
+  }
+}

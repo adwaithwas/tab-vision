@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tabvision-fretcam"
+version = "0.1.0"
+description = "Local position HUD and opt-in coarse-position bridge for TabVision"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "mediapipe>=0.10,<1",
+    "numpy>=1.24,<3",
+    "opencv-python>=4.8,<5",
+    "ultralytics>=8.3,<9",
+    "uvicorn[standard]>=0.30,<1",
+    "websockets>=13,<17",
+]
+
+[project.scripts]
+fretcam = "fretcam.cli:main"
+fretcam-local-eval = "fretcam.local_eval:main"
+fretcam-trace-compare = "fretcam.live_trace:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fretcam = ["schemas/*.json", "static/*"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["fretcam", "scripts", "tabvision"]
